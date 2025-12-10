@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0" />
+    <title>匹卡配 PickaPAY</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                50: '#f0fdfa',
+                100: '#ccfbf1',
+                200: '#99f6e4',
+                300: '#5eead4',
+                400: '#2dd4bf',
+                500: '#14b8a6', // Teal-500
+                600: '#0d9488', // Teal-600 (Primary)
+                700: '#0f766e',
+                800: '#115e59',
+                900: '#134e4a',
+              },
+              accent: {
+                50: '#f0f9ff',
+                500: '#0ea5e9', // Sky blue for charts
+                600: '#0284c7',
+              },
+              alert: '#ef4444',
+              success: '#22c55e',
+            },
+            fontFamily: {
+              sans: ['Inter', 'system-ui', 'sans-serif'],
+            },
+            boxShadow: {
+              'soft': '0 4px 20px -2px rgba(0, 0, 0, 0.05)',
+              'glow': '0 0 20px rgba(20, 184, 166, 0.6)',
+              'glass': '0 8px 32px 0 rgba(31, 38, 135, 0.05)',
+              'inner-light': 'inset 0 1px 0 0 rgba(255, 255, 255, 0.6)',
+              'liquid': 'inset 0 0 20px rgba(255,255,255,0.4), 0 10px 20px rgba(0,0,0,0.05)',
+            },
+            animation: {
+              'blob': 'blob 10s infinite alternate',
+              'shimmer': 'shimmer 2.5s infinite linear',
+              'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'float': 'float 6s ease-in-out infinite',
+            },
+            keyframes: {
+              blob: {
+                '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                '100%': { transform: 'translate(0px, 0px) scale(1)' },
+              },
+              shimmer: {
+                '0%': { backgroundPosition: '-1000px 0' },
+                '100%': { backgroundPosition: '1000px 0' },
+              },
+              float: {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-6px)' },
+              }
+            },
+          },
+        },
+      }
+    </script>
+    <style>
+      /* Hide scrollbar */
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      
+      body {
+        background-color: transparent !important; /* IMPORTANT: Let blobs show through */
+        min-height: 100vh;
+      }
+
+      /* Enhanced Liquid Background */
+      .liquid-blobs {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -10; /* Behind everything */
+        overflow: hidden;
+        background: #f8fafc; /* Base color */
+        opacity: 1 !important; /* Ensure visibility */
+      }
+      
+      .blob {
+        position: absolute;
+        filter: blur(80px); /* Soften edges */
+        mix-blend-mode: normal;
+      }
+
+      /* Ultra Liquid Glass Utility */
+      .glass-card {
+        background: rgba(255, 255, 255, 0.25); /* More transparent */
+        backdrop-filter: blur(30px); /* Heavy blur for readability */
+        -webkit-backdrop-filter: blur(30px);
+        border: 1px solid rgba(255, 255, 255, 0.5); /* Crisp border */
+        border-top: 1px solid rgba(255, 255, 255, 0.8);
+        border-left: 1px solid rgba(255, 255, 255, 0.7);
+        box-shadow: 
+          0 10px 40px -10px rgba(0, 0, 0, 0.05),
+          inset 0 0 20px rgba(255, 255, 255, 0.2); /* Subtle inner glow */
+      }
+      
+      .glass-panel {
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+      }
+
+      .glass-input {
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.02);
+      }
+      
+      .text-liquid {
+         text-shadow: 0 2px 10px rgba(255,255,255,0.8);
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.1/",
+    "react/": "https://aistudiocdn.com/react@^19.2.1/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.31.0",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.556.0",
+    "recharts": "https://aistudiocdn.com/recharts@^3.5.1",
+    "react-router-dom": "https://aistudiocdn.com/react-router-dom@^7.10.1"
+  }
+}
+</script>
+</head>
+  <body class="text-gray-900 select-none touch-manipulation font-sans">
+    <div id="root"></div>
+  </body>
+</html>

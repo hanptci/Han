@@ -1,0 +1,8 @@
+{
+  "name": "匹卡配 PickaPAY",
+  "description": "A smart credit card optimization assistant that helps you maximize rewards and visualizes potential losses using AI.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
